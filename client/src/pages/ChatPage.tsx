@@ -39,12 +39,25 @@ export default function ChatPage() {
     scrollToBottom();
   }, [messages, isTyping]);
 
-  const handleClearChat = () => {
-    setMessages([]);
-    toast({
-      title: "Conversa limpa",
-      description: "O MIB esqueceu todas as mensagens anteriores. Pode começar de novo!",
-    });
+  const handleClearChat = async () => {
+    try {
+      await fetch("/api/chat/clear", {
+        method: "POST",
+      });
+      
+      setMessages([]);
+      toast({
+        title: "Conversa limpa",
+        description: "O MIB esqueceu todas as mensagens anteriores. Pode começar de novo!",
+      });
+    } catch (error) {
+      console.error("Error clearing chat:", error);
+      toast({
+        title: "Erro",
+        description: "Não foi possível limpar a conversa. Tente novamente.",
+        variant: "destructive",
+      });
+    }
   };
 
   const handleSendMessage = async (content: string) => {
@@ -58,25 +71,39 @@ export default function ChatPage() {
     setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
 
-    setTimeout(() => {
-      const responses = [
-        "BMO está aqui pra te ouvir! Conta mais sobre isso, pode ser?",
-        "Às vezes a gente só precisa de alguém pra escutar, né? BMO tá aqui.",
-        "Entendo como você se sente. Vamos conversar sobre isso juntos?",
-        "É normal ter esses sentimentos. BMO quer te ajudar a entender melhor.",
-        "Você não está sozinho nisso. Vamos pensar juntos em como lidar com essa situação?",
-      ];
+    try {
+      const response = await fetch("/api/chat/message", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ message: content }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Erro ao enviar mensagem");
+      }
+
+      const data = await response.json();
       
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: responses[Math.floor(Math.random() * responses.length)],
+        content: data.response,
         timestamp: new Date(),
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
+    } catch (error) {
+      console.error("Error sending message:", error);
+      toast({
+        title: "Erro",
+        description: "Não foi possível enviar a mensagem. Tente novamente.",
+        variant: "destructive",
+      });
+    } finally {
       setIsTyping(false);
-    }, 1500);
+    }
   };
 
   return (
