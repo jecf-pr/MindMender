@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bot } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import bmoImage from "@assets/bmorosto_1762035613823.jpg";
 
 interface ChatMessageProps {
   role: "user" | "assistant";
@@ -18,8 +18,9 @@ export function ChatMessage({ role, content, timestamp }: ChatMessageProps) {
       data-testid={`message-${role}`}
     >
       <Avatar className="h-10 w-10 flex-shrink-0">
+        {!isUser && <AvatarImage src={bmoImage} alt="MIB" />}
         <AvatarFallback className={isUser ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"}>
-          {isUser ? "VC" : <Bot className="h-5 w-5" />}
+          {isUser ? "VC" : "MIB"}
         </AvatarFallback>
       </Avatar>
       

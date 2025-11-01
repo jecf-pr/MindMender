@@ -1,12 +1,13 @@
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Bot } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import bmoImage from "@assets/bmorosto_1762035613823.jpg";
 
 export function TypingIndicator() {
   return (
     <div className="flex gap-3" data-testid="typing-indicator">
       <Avatar className="h-10 w-10 flex-shrink-0">
+        <AvatarImage src={bmoImage} alt="MIB" />
         <AvatarFallback className="bg-accent text-accent-foreground">
-          <Bot className="h-5 w-5" />
+          MIB
         </AvatarFallback>
       </Avatar>
       

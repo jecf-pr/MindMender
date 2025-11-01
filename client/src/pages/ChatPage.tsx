@@ -3,7 +3,20 @@ import { ChatMessage } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
 import { TypingIndicator } from "@/components/TypingIndicator";
 import { EmptyState } from "@/components/EmptyState";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 interface Message {
   id: string;
@@ -16,6 +29,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -24,6 +38,14 @@ export default function ChatPage() {
   useEffect(() => {
     scrollToBottom();
   }, [messages, isTyping]);
+
+  const handleClearChat = () => {
+    setMessages([]);
+    toast({
+      title: "Conversa limpa",
+      description: "O MIB esqueceu todas as mensagens anteriores. Pode começar de novo!",
+    });
+  };
 
   const handleSendMessage = async (content: string) => {
     const userMessage: Message = {
@@ -59,6 +81,32 @@ export default function ChatPage() {
 
   return (
     <div className="flex flex-col h-full">
+      {messages.length > 0 && (
+        <div className="border-b border-border p-2 flex justify-end">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="ghost" size="sm" data-testid="button-clear-chat">
+                <Trash2 className="h-4 w-4 mr-2" />
+                Limpar Conversa
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Limpar conversa?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Isso vai fazer o MIB esquecer todas as mensagens enviadas. Esta ação não pode ser desfeita.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel data-testid="button-cancel-clear">Cancelar</AlertDialogCancel>
+                <AlertDialogAction onClick={handleClearChat} data-testid="button-confirm-clear">
+                  Limpar
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
+      )}
       <div className="flex-1 overflow-y-auto pb-24">
         {messages.length === 0 ? (
           <EmptyState
