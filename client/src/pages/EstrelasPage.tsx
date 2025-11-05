@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useState, useEffect, useRef } from "react";
 import { SeaMessageCard } from "@/components/SeaMessageCard";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,23 +19,36 @@ export default function EstrelasPage() {
   const [messages, setMessages] = useState<SeaMessage[]>([
     {
       id: "1",
-      content: "Hoje percebi que está tudo bem não estar bem o tempo todo. Às vezes a gente só precisa respirar fundo e seguir.",
+      content:
+        "Hoje percebi que está tudo bem não estar bem o tempo todo. Às vezes a gente só precisa respirar fundo e seguir.",
       timestamp: new Date(Date.now() - 86400000),
     },
     {
       id: "2",
-      content: "Escrever aqui me ajuda a organizar meus pensamentos. Obrigado, mar, por me ouvir sem julgar.",
+      content:
+        "Escrever aqui me ajuda a organizar meus pensamentos. Obrigado, mar, por me ouvir sem julgar.",
       timestamp: new Date(Date.now() - 172800000),
     },
   ]);
+  const [isTyping, setIsTyping] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isTyping]);
 
   const handleSendMessage = () => {
     if (!newMessage.trim()) return;
 
     toast({
       title: "Mensagem enviada ao mar",
-      description: "Sua mensagem foi enviada anonimamente. Em breve você pode receber uma mensagem de outra pessoa.",
+      description:
+        "Sua mensagem foi enviada anonimamente. Em breve você pode receber uma mensagem de outra pessoa.",
     });
 
     const randomMessages = [
@@ -47,11 +61,12 @@ export default function EstrelasPage() {
     setTimeout(() => {
       const received: SeaMessage = {
         id: Date.now().toString(),
-        content: randomMessages[Math.floor(Math.random() * randomMessages.length)],
+        content:
+          randomMessages[Math.floor(Math.random() * randomMessages.length)],
         timestamp: new Date(),
       };
       setMessages((prev) => [received, ...prev]);
-      
+
       toast({
         title: "Nova mensagem do mar",
         description: "Você recebeu uma mensagem anônima.",
@@ -66,7 +81,8 @@ export default function EstrelasPage() {
       <div>
         <h1 className="text-3xl font-semibold mb-2">Estrelas Pontilhadas</h1>
         <p className="text-muted-foreground">
-          Envie mensagens anônimas ao mar e receba mensagens de outras pessoas que também estão passando por momentos difíceis.
+          Envie mensagens anônimas ao mar e receba mensagens de outras pessoas
+          que também estão passando por momentos difíceis.
         </p>
       </div>
 
@@ -78,7 +94,7 @@ export default function EstrelasPage() {
             </div>
             <h2 className="text-xl font-semibold">Enviar ao Mar</h2>
           </div>
-          
+
           <Textarea
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
@@ -86,11 +102,12 @@ export default function EstrelasPage() {
             className="min-h-32 resize-none"
             data-testid="input-sea-message"
           />
-          
+
           <p className="text-xs text-muted-foreground">
-            Sua mensagem será enviada de forma completamente anônima. Ela pode aparecer para outra pessoa que também precisa de apoio.
+            Sua mensagem será enviada de forma completamente anônima. Ela pode
+            aparecer para outra pessoa que também precisa de apoio.
           </p>
-          
+
           <Button
             onClick={handleSendMessage}
             disabled={!newMessage.trim()}
@@ -120,6 +137,7 @@ export default function EstrelasPage() {
                 timestamp={message.timestamp}
               />
             ))}
+            <div ref={messagesEndRef} />
           </div>
         )}
       </div>
