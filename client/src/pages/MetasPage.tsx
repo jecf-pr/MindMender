@@ -13,9 +13,13 @@ import { useToast } from "@/hooks/use-toast";
 export default function MetasPage() {
   const { toast } = useToast();
   const [goals, setGoals] = useState([
-    { id: "1", title: "Beber 2L de água", completed: false, xp: 10 },
-    { id: "2", title: "Caminhar 15 min", completed: false, xp: 20 },
-    { id: "3", title: "Falar com um amigo", completed: false, xp: 15 },
+    { id: "1", title: "Beber 2L de água", completed: false, xp: 10, category: "Saúde", icon: "💧" },
+    { id: "2", title: "Caminhar 15 min", completed: false, xp: 20, category: "Saúde", icon: "👟" },
+    { id: "3", title: "Falar com um amigo", completed: false, xp: 15, category: "Social", icon: "💬" },
+    { id: "4", title: "Praticar Respiração BMO", completed: false, xp: 25, category: "Mente", icon: "🧘" },
+    { id: "5", title: "Anotar no Diário", completed: false, xp: 10, category: "Mente", icon: "📔" },
+    { id: "6", title: "Comer uma fruta", completed: false, xp: 10, category: "Saúde", icon: "🍎" },
+    { id: "7", title: "Ligar para os pais/família", completed: false, xp: 20, category: "Social", icon: "📞" },
   ]);
   const [newGoal, setNewGoal] = useState("");
 
@@ -25,7 +29,9 @@ export default function MetasPage() {
       id: Date.now().toString(), 
       title: newGoal, 
       completed: false,
-      xp: 15
+      xp: 15,
+      category: "Geral",
+      icon: "✨"
     }]);
     setNewGoal("");
     toast({ title: "Nova meta!", description: "BMO está torcendo por você!" });
@@ -107,18 +113,26 @@ export default function MetasPage() {
                   id={goal.id}
                   className="w-6 h-6 border-2"
                 />
-                <div className="space-y-1">
-                  <label 
-                    htmlFor={goal.id}
-                    className={`text-lg font-bold leading-none cursor-pointer ${goal.completed ? "line-through text-muted-foreground opacity-50" : ""}`}
-                  >
-                    {goal.title}
-                  </label>
-                  <div className="flex items-center gap-1 text-[10px] uppercase font-black text-yellow-600">
-                    <Star className="h-3 w-3 fill-yellow-600" />
-                    +{goal.xp} XP
+                  <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xl">{goal.icon || "🌟"}</span>
+                      <label 
+                        htmlFor={goal.id}
+                        className={`text-lg font-bold leading-none cursor-pointer ${goal.completed ? "line-through text-muted-foreground opacity-50" : ""}`}
+                      >
+                        {goal.title}
+                      </label>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-1 text-[10px] uppercase font-black text-yellow-600">
+                        <Star className="h-3 w-3 fill-yellow-600" />
+                        +{goal.xp} XP
+                      </div>
+                      <span className="text-[10px] uppercase font-bold text-primary/60 bg-primary/5 px-2 py-0.5 rounded-full">
+                        {goal.category || "Geral"}
+                      </span>
+                    </div>
                   </div>
-                </div>
               </div>
               <Button variant="ghost" size="icon" onClick={() => deleteGoal(goal.id)} className="text-muted-foreground hover:text-destructive transition-colors">
                 <Trash2 className="h-5 w-5" />
