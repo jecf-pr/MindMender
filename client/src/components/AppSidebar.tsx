@@ -15,9 +15,11 @@ import { useLocation } from "wouter";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import bmoImage from "@assets/bmorosto_1762035613823.jpg";
+import { useOutfit } from "./OutfitContext";
 
 export function AppSidebar() {
   const [location, setLocation] = useLocation();
+  const { getOrnament } = useOutfit();
 
   const modes = [
     {
@@ -61,10 +63,13 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
-          <Avatar className="h-10 w-10">
-            <AvatarImage src={bmoImage} alt="MIB" />
-            <AvatarFallback className="bg-primary/10 text-primary">MIB</AvatarFallback>
-          </Avatar>
+          <div className="relative">
+            <Avatar className="h-10 w-10">
+              <AvatarImage src={bmoImage} alt="MIB" />
+              <AvatarFallback className="bg-primary/10 text-primary">MIB</AvatarFallback>
+            </Avatar>
+            {getOrnament("sm")}
+          </div>
           <div>
             <h2 className="font-semibold text-lg leading-tight">MIB</h2>
             <p className="text-xs text-muted-foreground">Apoio Psicológico</p>

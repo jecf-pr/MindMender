@@ -3,8 +3,10 @@ import { Phone, Heart, BookOpen, Users, AlertCircle, MessageCircle } from "lucid
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import bmoImage from "@assets/bmorosto_1762035613823.jpg";
+import { useOutfit } from "@/components/OutfitContext";
 
 export default function RecursosPage() {
+  const { getOrnament } = useOutfit();
   const resources = [
     {
       icon: Phone,
@@ -112,10 +114,13 @@ export default function RecursosPage() {
       <Card className="p-6 bg-primary/5 border-primary/20">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <Avatar className="h-12 w-12">
-              <AvatarImage src={bmoImage} alt="MIB" />
-              <AvatarFallback className="bg-primary/10 text-primary">MIB</AvatarFallback>
-            </Avatar>
+            <div className="relative">
+              <Avatar className="h-12 w-12">
+                <AvatarImage src={bmoImage} alt="MIB" />
+                <AvatarFallback className="bg-primary/10 text-primary">MIB</AvatarFallback>
+              </Avatar>
+              {getOrnament("sm")}
+            </div>
             <h3 className="font-semibold text-lg">Sobre o MIB</h3>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
