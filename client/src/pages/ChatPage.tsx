@@ -108,7 +108,7 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full pt-4">
       {messages.length > 0 && (
         <div className="border-b border-border p-2 flex justify-end">
           <AlertDialog>

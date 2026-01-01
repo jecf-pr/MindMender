@@ -51,7 +51,7 @@ export default function MetasPage() {
   const progress = goals.length > 0 ? (completedCount / goals.length) * 100 : 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-8 h-full overflow-y-auto pb-24">
+    <div className="max-w-4xl mx-auto px-4 py-8 space-y-8 h-full overflow-y-auto pb-24 pt-20">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold flex items-center gap-2">
           <Target className="h-8 w-8 text-primary" />

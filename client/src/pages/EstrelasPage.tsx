@@ -76,7 +76,7 @@ export default function EstrelasPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-20 space-y-6 overflow-y-auto h-screen">
+    <div className="max-w-4xl mx-auto px-4 py-8 space-y-6 overflow-y-auto h-screen pt-20">
       <div>
         <h1 className="text-3xl font-semibold mb-2">Estrelas Pontilhadas</h1>
         <p className="text-muted-foreground">

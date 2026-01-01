@@ -1,4 +1,4 @@
-import { MessageCircle, Waves, Heart, LineChart, Target, Palette, BookOpen, Phone } from "lucide-react";
+import { MessageCircle, Waves, Heart, LineChart, Target, Palette, BookOpen, Phone, Wind } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -39,6 +39,11 @@ export function AppSidebar() {
       title: "Estilo do MIB",
       url: "/custom",
       icon: Palette,
+    },
+    {
+      title: "Respiração",
+      url: "/respiracao",
+      icon: Wind,
     },
     {
       title: "Estrelas Pontilhadas",
