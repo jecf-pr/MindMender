@@ -1,4 +1,4 @@
-import { MessageCircle, Waves, Heart, Phone, BookOpen, LineChart } from "lucide-react";
+import { MessageCircle, Waves, Heart, LineChart, Target, Palette, BookOpen, Phone } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -26,9 +26,19 @@ export function AppSidebar() {
       icon: MessageCircle,
     },
     {
-      title: "Meu Bem-estar",
+      title: "Meu Diário",
       url: "/diario",
       icon: LineChart,
+    },
+    {
+      title: "Minhas Metas",
+      url: "/metas",
+      icon: Target,
+    },
+    {
+      title: "Estilo do MIB",
+      url: "/custom",
+      icon: Palette,
     },
     {
       title: "Estrelas Pontilhadas",
