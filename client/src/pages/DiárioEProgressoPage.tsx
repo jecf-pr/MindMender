@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { 
-  Smile, Frown, Meh, SmilePlus, FrownPlus, 
+  Smile, Frown, Meh, 
   Plus, Trash2, Calendar, CheckCircle2,
   Palette, Shirt
 } from "lucide-react";
@@ -61,11 +61,11 @@ export default function DiárioEProgressoPage() {
   const progress = goals.length > 0 ? (completedCount / goals.length) * 100 : 0;
 
   const moodIcons = [
-    { icon: FrownPlus, val: 1, label: "Muito Triste" },
+    { icon: Frown, val: 1, label: "Muito Triste" },
     { icon: Frown, val: 2, label: "Triste" },
     { icon: Meh, val: 3, label: "Ok" },
     { icon: Smile, val: 4, label: "Bem" },
-    { icon: SmilePlus, val: 5, label: "Muito Bem" },
+    { icon: Smile, val: 5, label: "Muito Bem" },
   ];
 
   return (
