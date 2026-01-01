@@ -10,11 +10,13 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import ChatPage from "@/pages/ChatPage";
 import EstrelasPage from "@/pages/EstrelasPage";
 import RecursosPage from "@/pages/RecursosPage";
+import DiárioEProgressoPage from "@/pages/DiárioEProgressoPage";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={ChatPage} />
+      <Route path="/diario" component={DiárioEProgressoPage} />
       <Route path="/estrelas" component={EstrelasPage} />
       <Route path="/recursos" component={RecursosPage} />
     </Switch>
