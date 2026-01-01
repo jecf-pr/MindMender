@@ -1,6 +1,8 @@
 import { Card } from "@/components/ui/card";
 import { Phone, Heart, BookOpen, Users, AlertCircle, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import bmoImage from "@assets/bmorosto_1762035613823.jpg";
 
 export default function RecursosPage() {
   const resources = [
@@ -46,7 +48,7 @@ export default function RecursosPage() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 space-y-8">
+    <div className="max-w-4xl mx-auto px-20 py-6 space-y-8 overflow-y-auto h-screen">
       <div>
         <h1 className="text-3xl font-semibold mb-2">Recursos de Apoio</h1>
         <p className="text-muted-foreground">
@@ -108,10 +110,13 @@ export default function RecursosPage() {
       </div>
 
       <Card className="p-6 bg-primary/5 border-primary/20">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <MessageCircle className="h-5 w-5 text-primary" />
-            <h3 className="font-semibold">Sobre o MIB</h3>
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-12 w-12">
+              <AvatarImage src={bmoImage} alt="MIB" />
+              <AvatarFallback className="bg-primary/10 text-primary">MIB</AvatarFallback>
+            </Avatar>
+            <h3 className="font-semibold text-lg">Sobre o MIB</h3>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed">
             O MIB é um assistente virtual de apoio emocional baseado no personagem BMO de Adventure Time. 

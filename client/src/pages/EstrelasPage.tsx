@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react";
 import { SeaMessageCard } from "@/components/SeaMessageCard";
 import { Button } from "@/components/ui/button";
@@ -77,7 +76,7 @@ export default function EstrelasPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 py-20 space-y-6 overflow-y-auto h-screen">
       <div>
         <h1 className="text-3xl font-semibold mb-2">Estrelas Pontilhadas</h1>
         <p className="text-muted-foreground">
@@ -129,7 +128,13 @@ export default function EstrelasPage() {
             description="Envie sua primeira mensagem ao mar e você pode receber mensagens de outras pessoas em breve."
           />
         ) : (
-          <div className="space-y-4">
+          <div
+            className="space-y-4 overflow-y-auto max-h-[400px] p-2 pr-3 rounded-lg border border-border"
+            style={{
+              scrollbarWidth: "thin",
+              scrollbarColor: "#888 #111",
+            }}
+          >
             {messages.map((message) => (
               <SeaMessageCard
                 key={message.id}

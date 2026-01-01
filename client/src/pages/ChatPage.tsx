@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+
 import { ChatMessage } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
 import { TypingIndicator } from "@/components/TypingIndicator";
@@ -142,6 +143,7 @@ export default function ChatPage() {
             description="Estou aqui para te ouvir e oferecer apoio. Pode me contar o que está sentindo, sem pressa e sem julgamentos."
           />
         ) : (
+      
           <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
             {messages.map((message) => (
               <ChatMessage

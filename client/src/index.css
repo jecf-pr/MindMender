@@ -347,3 +347,26 @@
     inset: -1px;
   }
 }
+/* Estilo da scrollbar (modo claro/escuro) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background)); /* Usa a cor de fundo do tema */
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground)); /* Cor neutra do tema */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary)); /* Realce quando passa o mouse */
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground)) hsl(var(--background));
+}

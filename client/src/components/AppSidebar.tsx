@@ -13,7 +13,8 @@ import {
 } from "@/components/ui/sidebar";
 import { useLocation } from "wouter";
 import { Card } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import bmoImage from "@assets/bmorosto_1762035613823.jpg";
 
 export function AppSidebar() {
   const [location, setLocation] = useLocation();
@@ -40,11 +41,12 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
-          <div className="bg-primary/10 p-2 rounded-lg">
-            <MessageCircle className="h-6 w-6 text-primary" />
-          </div>
+          <Avatar className="h-10 w-10">
+            <AvatarImage src={bmoImage} alt="MIB" />
+            <AvatarFallback className="bg-primary/10 text-primary">MIB</AvatarFallback>
+          </Avatar>
           <div>
-            <h2 className="font-semibold text-lg">MIB</h2>
+            <h2 className="font-semibold text-lg leading-tight">MIB</h2>
             <p className="text-xs text-muted-foreground">Apoio Psicológico</p>
           </div>
         </div>
