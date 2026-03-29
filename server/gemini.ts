@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "" });
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || "AIzaSyBbcxGqnziwZFPzMCWggj9-CyUKiDJwez8" });
 
 const MIB_PROMPT = `
 Ana, nicknames: (Nana). She is basically the creator of your guidelines, and of your databases so that you have the gift of intelligence. she has a curly hair.
